@@ -1,0 +1,80 @@
+[project]
+name = "giphynav-aiohttp-tutorial"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13.3"
+dependencies = [
+    "aiohttp>=3.13.2",
+    "dependency-injector>=4.48.3",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+lint = [
+    "mypy>=1.19.1",
+    "ruff>=0.14.10",
+]
+test = [
+    "pytest>=9.0.2",
+    "pytest-aiohttp>=1.1.0",
+    "pytest-asyncio>=1.3.0",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+]
+
+[tool.ruff]
+line-length = 120 # なんだかんだで120くらいないとつらいことが多い
+target-version = "py313"
+
+[tool.ruff.format]
+# https://docs.astral.sh/ruff/settings/#format
+
+
+[tool.ruff.lint]
+# ruffのデフォルトは flake8 の subset と pyflakes
+# select = ["E4", "E7", "E9", "F"]
+select = [
+    "E",    # flake8
+    "F",    # pyflakes
+    "B",    # flake8-bugbear        # バグになりそうなコードを警告
+    "A",    # flake8-builtins       # 組み込み関数と同名の変数名を警告
+    "N",    # pepe8-naming          # 変数名の命名規則を警告
+    "C4",   # flake8-comprehensions # リスト内包表記の警告
+    "I",    # isort
+    "D",    # pydocstyle            # docstring の形式を警告（Google形式を強制） プロジェクトの最初の方で決めておくと、あとから辛くない
+    "UP",   # pyupgrade             # Python の新しい書き方を使うように促す
+]
+
+ignore = [
+    # == formatterの動作とlinterが競合する場合がある。これを避けるため、ruff公式の推奨設定を踏襲する ==
+    # # https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+    "E111",  # indentation is not a multiple of four
+    "E114",  # indentation is not a multiple of four (comment)
+    "E117",  # over-indented
+    "E501",  # line too long
+    # == Docstring関連のignore設定 ==
+    "D1",    # pydocstyleのうち、docstyleの記載を必須化するグループ。 docstring 自体はチェックするが、必須化はしない方針。
+    "D203",  # one-blank-line-before-class, blank-line-before-class (D211)と競合するため無効化
+    "D213",  # multi-line-summary-second-line, multi-line-summary-first-line (D212)と競合するため無効化
+    "D415",  # First line should end with a period
+]
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# def test_対象名_コンテキスト_期待する結果()の命名をするため、N802を無視する。
+"**/tests/**/test_*.py" = ["N802"]
+"**/tests/**/*_test.py" = ["N802"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = []
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"] # pydanticを使う場合は入れておくと吉
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
