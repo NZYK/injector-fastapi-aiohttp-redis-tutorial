@@ -11,6 +11,9 @@ dependencies = [
 ]
 
 [dependency-groups]
+dev = [
+    "httpie>=3.2.4",
+]
 lint = [
     "mypy>=1.19.1",
     "ruff>=0.14.10",
