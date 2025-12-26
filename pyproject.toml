@@ -81,4 +81,4 @@ ignore_missing_imports = true
 plugins = ["pydantic.mypy"] # pydanticを使う場合は入れておくと吉
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+asyncio_mode = "auto"
