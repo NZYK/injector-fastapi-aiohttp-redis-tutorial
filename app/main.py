@@ -8,8 +8,8 @@ from .di_modules import AiohttpModule, GifSearchModule, RedisModule, SettingsMod
 from .routes import router
 from .services import AiohttpSessionResource
 
-logging.basicConfig(level=logging.DEBUG)
-logging.getLogger("injector").setLevel(logging.DEBUG)
+# logging.basicConfig(level=logging.DEBUG)
+# logging.getLogger("injector").setLevel(logging.DEBUG)
 
 
 def create_app_injector() -> Injector:
