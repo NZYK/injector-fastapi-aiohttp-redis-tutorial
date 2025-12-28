@@ -1,19 +1,21 @@
 [project]
-name = "giphynav-aiohttp-tutorial"
+name = "injector-fastapi-aiohttp-redis-tutorial"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13.3"
 dependencies = [
     "aiohttp>=3.13.2",
-    "dependency-injector>=4.48.3",
-    "pyyaml>=6.0.3",
+    "fastapi[standard]>=0.127.1",
+    "injector>=0.23.0",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.12.0",
+    "redis>=7.1.0",
 ]
 
 [dependency-groups]
 dev = [
     "httpie>=3.2.4",
-    "pre-commit>=4.5.1",
 ]
 lint = [
     "mypy>=1.19.1",
